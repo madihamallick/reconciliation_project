@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Reconciliation Tool</title>
+</head>
+<body>
+
+<h2>Upload Statement & Settlement Files</h2>
+
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <label>Statement File:</label>
+    <input type="file" name="statement" required><br><br>
+
+    <label>Settlement File:</label>
+    <input type="file" name="settlement" required><br><br>
+
+    <button type="submit">Process</button>
+</form>
+
+<hr>
+
+{% if table %}
+    <h3>Reconciliation Results</h3>
+    {{ table|safe }}
+{% endif %}
+
+</body>
+</html>
